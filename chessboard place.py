@@ -87,7 +87,12 @@ def Advanced_Movement_generator(i,j):
     # Now add a filter for the updated code the one downside on 29-9-2026 is old now after that update and in future if i forgot to delete it and if i see it and thought i added it then use your brain and see if the code needs rebuilding if still you fuck up then you deserve it. 
     if x in [1,9,2]:
         for k in lst:
-            if 0 <= min(k) < 8 and 0 <= max(k) < 8:
+            piece_position=chessboard[k[0]][k[1]]
+            if 0 <= min(k) < 8 and 0 <= max(k) < 8 and piece_position==0:
+                final_list.append(k)
+            elif piece_position>0:
+                final_list.append(None)
+            elif piece_position<0:
                 final_list.append(k)
             else:  # here else means don't break the loop go here
                 final_list.append(None)
@@ -97,11 +102,14 @@ def Advanced_Movement_generator(i,j):
         for k in lst:
             final_list.append([])
             for j in k:
-                if 0 <= min(j) < 8 and 0 <= max(j) < 8:
+                piece_position1 = chessboard[j[0]][j[1]]
+                if 0 <= min(j) < 8 and 0 <= max(j) < 8 and piece_position1==0:
+                    final_list[no].append(j)
+                elif piece_position1<0:
                     final_list[no].append(j)
                 else:  # here else means don't break the loop go here
-                    final_list[no].append(None)
-                    continue  # means skip this iteration and go to next i
+                    # final_list[no].append(None)
+                    break  # means skip this iteration and go to next i
             no = no + 1
         print("list of all legal and Ilegeal moves", lst)
 
