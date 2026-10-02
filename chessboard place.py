@@ -1,4 +1,3 @@
-from asyncio.windows_events import NULL
 
 chessboard=[[4,2,3,9,5,3,2,4],#0
             [1,1,1,1,1,1,1,1],#1
